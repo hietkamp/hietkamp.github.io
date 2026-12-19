@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Work in progress · hietkamp.nl</title>
+<meta name="description" content="De architectuurwerkwijze komt hier opnieuw online. Er wordt nu aan gewerkt.">
+<meta name="theme-color" content="#E9EDE7">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-stretch: 75% 100%;
+    font-display: swap;
+  }
+
+  :root {
+    --film:   #E9EDE7;   /* tekenfilm: achtergrond */
+    --inkt:   #1B2A33;   /* tekst en afgeronde toestanden */
+    --lijn:   #A9B6AE;   /* randen en de baan */
+    --gedempt:#5E6E68;   /* bijzaken */
+    --oker:   #D9A21B;   /* de toestand waarin de werkwijze nu is */
+    --stap: 2;           /* huidige toestand van Way of Working (1 tot en met 6) */
+    --kolommen: 6;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--film);
+    color: var(--inkt);
+    font-family: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    padding: clamp(1.25rem, 3.5vw, 3rem) clamp(1.25rem, 5vw, 4.5rem);
+  }
+
+  .domein {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 560;
+    color: var(--gedempt);
+  }
+
+  main {
+    align-self: center;
+    padding-block: clamp(2rem, 6vh, 4.5rem);
+  }
+
+  h1 {
+    margin: 0 0 0 -0.04em;
+    font-size: clamp(4.25rem, min(15vw, 26vh), 14rem);
+    font-weight: 760;
+    font-stretch: 75%;
+    font-variation-settings: "opsz" 96;
+    line-height: 0.82;
+    letter-spacing: -0.018em;
+    max-width: 8ch;
+  }
+
+  .uitleg {
+    margin: clamp(1.5rem, 3.5vw, 2.5rem) 0 0;
+    max-width: 34ch;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.45;
+    font-weight: 420;
+  }
+
+  /* De zes toestanden van de Essence-alpha Way of Working, als statuskaarten */
+  .voortgang { margin: 0; }
+  .voortgang figcaption {
+    max-width: 60ch;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--gedempt);
+  }
+
+  .baan {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--kolommen), minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+  }
+  /* de lijn achter de kaarten, en het deel dat al is afgelegd */
+  .baan::before,
+  .baan::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 2px;
+    transform: translateY(-50%);
+  }
+  .baan::before { right: 0; background: var(--lijn); }
+  .baan::after {
+    width: calc((var(--stap) - 0.5) / var(--kolommen) * 100%);
+    background: var(--inkt);
+    transform-origin: left center;
+    animation: afleggen 1.6s cubic-bezier(.65, 0, .25, 1) .3s both;
+  }
+  @keyframes afleggen { from { transform: translateY(-50%) scaleX(0); } }
+
+  .kaart {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+    min-height: 8.5rem;
+    padding: 0.8rem 0.85rem 0.7rem;
+    border: 1.5px dashed var(--lijn);
+    border-radius: 7px;
+    background: var(--film);
+    color: var(--gedempt);
+  }
+  .kaart .alpha { font-size: 0.78rem; line-height: 1.2; }
+  .kaart .toestand {
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    font-weight: 640;
+    font-stretch: 88%;
+    line-height: 1.12;
+    color: inherit;
+  }
+  .kaart .teller {
+    font-size: 0.85rem;
+    font-weight: 560;
+    font-variant-numeric: tabular-nums;
+    justify-self: end;
+  }
+
+  .kaart.klaar {
+    border: 1.5px solid var(--inkt);
+    background: var(--inkt);
+    color: var(--film);
+  }
+  .kaart.nu {
+    border: 1.5px solid var(--inkt);
+    background: var(--oker);
+    color: var(--inkt);
+    box-shadow: 4px 4px 0 var(--inkt);
+  }
+
+  .vh {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    :root { --kolommen: 2; }
+    .baan::before, .baan::after { display: none; }
+    .kaart { min-height: 6.5rem; }
+    h1 { font-size: 21vw; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .baan::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <p class="domein">hietkamp.nl</p>
+
+  <main>
+    <h1>Work in progress</h1>
+    <p class="uitleg">Hier komt de architectuurwerkwijze opnieuw online. Er wordt nu aan gewerkt.</p>
+  </main>
+
+  <figure class="voortgang">
+    <figcaption>Hoe ver de werkwijze is, in de zes toestanden van de Essence-alpha Way of Working.</figcaption>
+    <ol class="baan">
+      <li class="kaart klaar"><span class="alpha">Way of Working</span><span class="toestand">Principles Established</span><span class="teller">1/6</span><span class="vh">(klaar)</span></li>
+      <li class="kaart nu" aria-current="step"><span class="alpha">Way of Working</span><span class="toestand">Foundation Established</span><span class="teller">2/6</span><span class="vh">(hier wordt nu aan gewerkt)</span></li>
+      <li class="kaart"><span class="alpha">Way of Working</span><span class="toestand">In Use</span><span class="teller">3/6</span></li>
+      <li class="kaart"><span class="alpha">Way of Working</span><span class="toestand">In Place</span><span class="teller">4/6</span></li>
+      <li class="kaart"><span class="alpha">Way of Working</span><span class="toestand">Working Well</span><span class="teller">5/6</span></li>
+      <li class="kaart"><span class="alpha">Way of Working</span><span class="toestand">Retired</span><span class="teller">6/6</span></li>
+    </ol>
+  </figure>
+</body>
+</html>
